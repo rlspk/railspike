@@ -248,7 +248,17 @@ For a staged follow-up, use fresh approvals for this cycle (Step 1 optional). At
 
 ## Handoff prompts
 
-When the user asks for a handoff prompt, "a prompt block" or a prompt to continue in a new chat, commit the cycle's current plans and push its feature branch. The request authorizes that push only, never to `main`, a PR or a merge. Then give one fenced code block naming the repository, branch, base commit, plan or [epic checklist](docs/workflow/epic_checklist.md) path, cycle, step, mode, and what is and is not approved. It tells the new chat to read `AGENTS.md` and the plan, check the branch against `origin/main`, then continue. Repeat only approvals the record shows; the record wins over the prompt.
+When the user asks for a handoff prompt, "a prompt block" or a prompt to continue in a new chat, commit the cycle's current plans and push its branch. Asking for the prompt authorizes that push. Then give one fenced code block of no more than eight lines, filled in from the pushed record:
+
+```text
+Continue <cycle or epic> in <owner/repo>.
+Branch: <branch>. Record: <plan or epic checklist path>.
+Next: <step and next action>.
+Read AGENTS.md and the record first; the record wins over this prompt.
+Allowed: clone, push this branch, open a PR. Not allowed: merge, push to main.
+```
+
+Leave approvals out: the new chat reads them from the record and treats any it can't find as absent. The user may delete "open a PR" before pasting. A host's `AGENTS.md` may change the allowed line; a host that develops on `main` can allow pushing it. The prompt never approves a step. The [epic checklist](docs/workflow/epic_checklist.md)'s Resume here supplies the next action for an epic.
 
 ## Enhancement Requests
 
