@@ -76,7 +76,7 @@ For staged work, verify each approved plan under the [approval commit gate](../R
 
 ## A handoff prompt points at a missing or stale branch
 
-**Signal:** A new chat cannot fetch the branch the [handoff prompt](../RAILSPIKE.md#handoff-prompts) names, or the branch is behind `origin/main`, or the prompt claims an approval the record lacks.
+**Signal:** A new chat cannot fetch the branch the [handoff prompt](../RAILSPIKE.md#handoff-prompts) names, or the branch is behind `origin/main`, or the next action needs an approval the record lacks.
 
 **Recovery:** Say which. Restore state from the pushed record, not the prompt. For a stale branch, fetch and rebase only when the record allows; otherwise ask. For a missing branch, ask the user to push it or paste the plan. Treat an unrecorded approval as absent and ask for it.
 

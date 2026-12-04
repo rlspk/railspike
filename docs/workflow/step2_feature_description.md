@@ -53,3 +53,5 @@ Apply [Enhancement Requests](../../RAILSPIKE.md#enhancement-requests) when revis
 Before the completed-step handoff, restore mode state and, if enabled, save the full diagnostic report under [Railspike Debug Mode](../../RAILSPIKE.md#railspike-debug-mode) and include only one short debug line linking to the saved log in the handoff, before approval.
 
 Deliver the document, request confirmation, and wait for "Approved Step 2." Once approved, follow the [approval commit gate](../../RAILSPIKE.md#approval-commit-gate). If Step 1 was skipped, establish the host branch/folder now. Commit and verify approved Step 2 (or record an explicit no-commit override) before opening `docs/workflow/step3_development_plan_before.md`.
+
+To continue in a new chat, the user can ask for a [handoff prompt](../../RAILSPIKE.md#handoff-prompts).
