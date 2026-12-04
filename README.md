@@ -88,6 +88,20 @@ Approved Step 1
 
 Repeat for each planning step. A request for revisions does not approve the next step. Don't approve a file you haven't read.
 
+### 4. Continue in a new chat
+
+Long chats get slow. At any handoff, ask the agent for "a prompt to continue in a new chat". It pushes the plans and prints a short block like this:
+
+```text
+Continue dark_mode in yourname/yourapp.
+Branch: feat/dark-mode. Record: docs/plans/dark_mode/dark_mode_step3_development_plan.md.
+Next: Step 4, Stage 1.
+Read AGENTS.md and the record first; the record wins over this prompt.
+Allowed: clone, push this branch, open a PR. Not allowed: merge, push to main.
+```
+
+Paste it into the new chat. Delete "open a PR" first if you don't want one. The new chat reads your approvals from the pushed plans, not from the prompt. See [handoff prompts](./RAILSPIKE.md#handoff-prompts).
+
 ## One-shot work with a development record
 
 For a bounded task with a clear outcome and proportionate verification, explicitly request one-shot execution:
