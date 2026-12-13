@@ -165,6 +165,16 @@ In separate product/development repositories, save plans in the host repository 
 > **Feature plan:** [Step 1](./{feature_name}_step1_solution_assessment.md) · [Step 2](./{feature_name}_step2_feature_description.md) · [Step 3](./{feature_name}_step3_development_plan.md) · [Step 4](./{feature_name}_step4_implementation_summary.md)
 ```
 
+### Storage changes
+
+A storage change adds, changes or removes stored data that other code reads: a database table, column or index, or a stored record or file format. It is a decision for the user, not an implementation detail, so it must never ride inside another approval.
+
+- **Use what is already stored.** Before proposing new storage, check the existing tables, fields and generic structures (such as tags or key-value fields) that could hold it. Name them in the plan and say why none can serve. Do not add storage for a single attribute or a single tag that an existing generic structure already holds.
+- **Show it where the approver looks.** Every Step 1 option, every Step 3 plan and every one-shot record has a `Storage changes:` line beside its `Status:` line. It says `none`, or opens a `⚠ Storage change` callout that names each table, column, index or format added, changed or removed. The approval request repeats that line. An approval covers only the storage the step names.
+- **Drift stops the work.** If implementation needs storage the approved plan did not name, including one extra column or index, it is changed scope. Stop dependent work and get renewed approval before building it. Recording it afterward is not enough.
+
+Hosts can make storage changes louder in their own instructions, for example with a pull request title marker, a required version bump, or a test that fails when the schema changes without a matching spec entry.
+
 ### Agent attribution
 
 Sign beneath each authored or revised option, stage or other substantive plan section in Steps 1–4 or a one-shot record. Use one short italic attribution line per coherent contribution, not per bullet. A compact single-contribution artifact may use one footer. Attribution applies independently of debug mode and effort-study enrollment.
@@ -244,7 +254,7 @@ Step/phase-specific rules below govern staged cycles; one-shot lifecycle and com
 - Review, revise, and approve explicitly at each step; question assumptions and combine compatible options before settling on a direction
 - Flag issues early so adjustments happen before implementation
 - Resist adding scope during Step 4
-- Prefer solutions that avoid database migrations; rely on existing schema where feasible
+- Prefer solutions that avoid storage changes; when one is needed, approve it by name under [Storage changes](#storage-changes)
 
 ## Follow-up Cycles Before Merge
 
