@@ -81,7 +81,7 @@ The table below applies to staged cycles. One-shot cycles use [intake, execution
 | Step 4 discoveries/revisions | Append a revised total when warranted, before dependent work where possible; changed scope still requires renewed approvals. |
 | Step 4 closeout | Separately labeled retrospective scope assessment, verification/omissions, the implementing agent's comfortable-fit judgment and the acceptance state. Never call this a prospective score or measured actual. |
 
-Before each planning handoff, capture the applicable snapshot and link it from the ledger when that write is authorized. Do not duplicate snapshots merely because a phase resumes. Include a brief projected-total statement in the normal handoff for selected cycles. Keep unapproved snapshots uncommitted. At approval, include only this cycle's authorized checkpoint ledger changes under the [approval commit gate](#approval-commit-gate); preserve unrelated hunks. Outcome updates belong in the corresponding stage or closeout commit. If ledger edits are outside scope, keep the snapshot in the artifact and record the pending update.
+Before each planning handoff, capture the applicable snapshot and link it from the ledger when that write is authorized. Do not duplicate snapshots merely because a phase resumes. Include a brief projected-total statement in the normal handoff for selected cycles. Commit a snapshot with its draft under [commit on write](#commit-on-write); it is marked unapproved by the artifact's `Status:` line. Include only this cycle's authorized checkpoint ledger changes; preserve unrelated hunks. Outcome updates belong in the corresponding stage or closeout commit. If ledger edits are outside scope, keep the snapshot in the artifact and record the pending update.
 
 At closeout, retain delivered scope, starting/final revisions, commits/diffs, planned/completed stages, verification and omissions, corrective work versus new requests, splits and a comfortable-fit judgment. The implementing agent writes that judgment and names itself as the judge; do not wait for or ask the maintainer. Record acceptance as one of three states: **awaiting merge** at closeout; **accepted** once the delivered work is merged into the host's main branch or published in a release, naming that merge or release; **not accepted** when the work is closed, replaced or abandoned without either, with the reason. Any later agent that updates the ledger, and any study review, records this evidence for earlier cycles it can check. A maintainer judgment, when given, is recorded beside the agent's and decides the count. Technical completion is not acceptance. Keep original scope/estimate when splitting and follow the host study's explicit outcome-counting rules; do not silently count child cycles as independent observations. Continue collection beyond review batches; six accepted outcomes are a review checkpoint, not a stopping rule. Version reference changes without erasing old scores.
 
@@ -123,7 +123,7 @@ Precedence, content and recovery rules apply to both execution modes. One-shot r
 
 **Persistent debug log**: Before linking to a new report or presenting explicitly requested findings, append the full report to `{feature_name}_debug_log.md` beside the planning artifacts. Create it on the first report and reuse it across steps, resumptions, and mode changes. Every entry has a UTC timestamp, a step identifier and one attribution line beneath them in the [agent attribution](#agent-attribution) format, so findings can be compared by agent. Add the line to new entries only; do not backfill existing ones. Never overwrite entries: append corrections labeled `Revision`, identifying the superseded entry; skip unchanged reports and link to the existing log without claiming a new entry was saved. If writing fails, briefly report the failure rather than claiming the diagnostics were saved; resolve the failure before presenting output as logged.
 
-Move the log with the plans into `docs/plans/{feature_name}/` at the first planning approval and repair links without altering state or history. Keep pending additions uncommitted until the next approval commit; only this cycle's existing log belongs in that allowance. During Step 4, include additions in the next authorized stage commit, or make a separate log-only handoff commit after the final stage. Do not commit unrelated content or amend completed commits. Explicit no-commit overrides apply.
+Keep the log with the plans in `docs/plans/{feature_name}/`. Commit pending additions with the next draft or approval commit; only this cycle's log belongs in that allowance. During Step 4, include additions in the next authorized stage commit, or make a separate log-only handoff commit after the final stage. Do not commit unrelated content or amend completed commits. Explicit no-commit overrides apply.
 
 ## Planning Artifacts
 In staged cycles, each step MUST be a separate file in `docs/plans/`:
@@ -132,21 +132,30 @@ In staged cycles, each step MUST be a separate file in `docs/plans/`:
 - **Step 3**: `{feature_name}_step3_development_plan.md`
 - **Step 4**: `{feature_name}_step4_implementation_summary.md`
 
-**Directory structure and organization rule**: At the first planning approval (Step 1, or Step 2 when Step 1 is skipped), create the host feature branch or confirm explicitly requested eligible reuse under [Follow-up Cycles Before Merge](#follow-up-cycles-before-merge). Organize this cycle's existing plans and debug log in `docs/plans/{feature_name}/` before committing the approved step. Draft later steps directly in that folder. Reuse an existing folder, preserve filenames and approved substantive content, repair relative navigation/references, and update this feature's entry in `docs/plans/README.md`, creating the index if absent.
+**Directory structure and organization rule**: Write the cycle's first artifact (Step 1, or Step 2 when Step 1 is skipped) directly in `docs/plans/{feature_name}/`, and add this feature's entry to `docs/plans/README.md` in the same commit, creating the index if absent. Draft later steps in that folder. Reuse an existing folder, preserve filenames and approved substantive content, repair relative navigation/references, and keep the index entry current as the cycle advances. Branch reuse for follow-ups is under [Follow-up Cycles Before Merge](#follow-up-cycles-before-merge).
 
 Inspect destinations and references before moving files. Resolve collisions or ambiguity without overwriting artifacts. Organization permits link repairs, not substantive plan changes; obtain renewed approval for those changes. Future-step navigation targets may be pending during planning: report them without creating unapproved deliverables.
 
+### Commit on write
+
+A planning step is never kept only in a conversation. Commit and push each Step 1, 2 or 3 as soon as it is written or revised, before asking for approval:
+
+1. Give the artifact a `Status:` line below its navigation bar: `Status: Step N written YYYY-MM-DD; awaiting approval`. A revision adds `revised YYYY-MM-DD` and keeps `awaiting approval`.
+2. Commit only that artifact, its index entry, this cycle's debug log and authorized study records, with a message ending `(draft, not approved)`. Exclude implementation, the Step 4 summary, concept edits and unrelated work.
+3. Push to the host's default branch. Planning artifacts are documentation, and the `Status:` line marks a draft as unapproved wherever it lives. If the default branch refuses direct pushes, push to one standing `plans/drafts` branch that has an open pull request, and say so. A follow-up cycle reusing an unmerged feature branch commits there instead.
+4. If the push fails, say so and do not ask for approval until it succeeds; the local commit is kept.
+
 ### Approval commit gate
 
-After each explicit `Approved Step 1`, `Approved Step 2` or `Approved Step 3`, save that approved step before drafting the next deliverable:
+After each explicit `Approved Step 1`, `Approved Step 2` or `Approved Step 3`, record the approval before drafting the next deliverable:
 
-1. Confirm actual approval, cycle identity and the host feature branch. At the first approval, perform the organization above; continue on that branch at later approvals.
-2. Inspect Git status and the staged diff. Include only the approved step, necessary organization/index/link repairs, this cycle's existing debug log, and authorized study records for that checkpoint. Exclude unapproved drafts or revisions, implementation, the Step 4 summary, concept edits and unrelated work. For shared ledger files, stage only authorized cycle/checkpoint hunks. Repairing navigation in an earlier approved plan is allowed; changing its substance requires renewed approval.
-3. Commit and verify the commit exists, contains the intended approved content, and leaves unrelated changes intact. Record its hash in the next authorized artifact update, not by amending it. Only then draft the next step. Step 3 approval and its verified commit authorize Step 4 setup; create the summary afterward.
+1. Confirm actual approval and cycle identity.
+2. Change the step's `Status:` line to `Status: Step N written YYYY-MM-DD; approved YYYY-MM-DD ("<the user's words>")`, keeping any chosen option, and update the index entry. Only the `Status:` line, index/link repairs, the debug log and authorized checkpoint study records belong in this commit. For shared ledger files, stage only authorized cycle/checkpoint hunks. Repairing navigation in an earlier approved plan is allowed; changing its substance requires renewed approval.
+3. Commit, push as in [commit on write](#commit-on-write), and verify the commit exists and contains the recorded approval. Record its hash in the next authorized artifact update, not by amending it. Only then draft the next step. Step 3 approval and its verified commit authorize Step 4 setup; create the summary afterward.
 
-Keep drafts and substantive revisions uncommitted until approval, except a separate commit labeled "draft, not approved" for a [handoff prompt](#handoff-prompts); it never counts as the approval commit. Renewed approval saves the revision in a new commit before dependent work; it does not approve later steps. A failed commit blocks progression until repaired or explicitly waived. An explicit user no-commit request overrides commits: retain the branch, written plans, approvals and disclosed waiver, then continue only within actual authority. Never infer a waiver from urgency or task size.
+An approval exists only where a `Status:` line records it. A committed draft never authorizes the next step, and each step's instructions check the recorded approval before starting. Renewed approval of a revision is recorded the same way before dependent work; it does not approve later steps. A failed commit blocks progression until repaired or explicitly waived. An explicit user no-commit request overrides commits: retain the branch, written plans, approvals and disclosed waiver, then continue only within actual authority. Never infer a waiver from urgency or task size.
 
-On resumption, verify the approved content and its recorded commits. Reuse valid commits; do not create empty duplicate commits. For older cycles or missing history, disclose the omission and commit the currently approved plans before advancing. Keep unapproved drafts and implementation out of that recovery commit. Never fabricate, backdate, reorder or amend commits to imply earlier compliance. Recheck approval if the current content differs substantively from what was approved. A recorded no-commit override remains effective until changed.
+On resumption, verify the approved content, its `Status:` record and its commits. Reuse valid commits; do not create empty duplicate commits. For older cycles or missing history, disclose the omission and commit the current plans with accurate `Status:` lines before advancing. Keep implementation out of that recovery commit. Never fabricate, backdate, reorder or amend commits to imply earlier compliance. Recheck approval if the current content differs substantively from what was approved. A recorded no-commit override remains effective until changed.
 
 In separate product/development repositories, save plans in the host repository and establish the product feature branch before product implementation. No empty product planning commit is needed. Same-cycle transitions from one-shot retain their record and branch under the [transition rules](docs/workflow/one_shot.md#resumption-and-scope-changes), while each newly approved staged plan follows this gate.
 
@@ -169,7 +178,7 @@ Minimal form: `*— Agent name · YYYY-MM-DD UTC*`. With verified metadata: `*�
 Preserve prior attribution when revising another agent's work; append `*— Revised by Agent name · YYYY-MM-DD UTC*` beneath the changed contribution, with verified model/settings if available. Preserve earlier dated entries for later revisions, including changes of model/settings by the same agent. Attribute only work actually authored or revised; a reviewer or agent merely copying an earlier estimate does not become its original author/rater. Do not backfill unknown historical authorship. These are textual authorship records, not cryptographic signatures, approvals or independent ratings.
 
 **Commit discipline (staged cycles)**:
-- Keep drafts and unapproved revisions uncommitted. After each planning approval, follow the [approval commit gate](#approval-commit-gate) before drafting the next deliverable.
+- Commit and push each written or revised step under [commit on write](#commit-on-write). After each planning approval, follow the [approval commit gate](#approval-commit-gate) before drafting the next deliverable.
 - At Step 4 entry, verify the approved planning commits or explicit no-commit override. Do not require another identical planning commit.
 - Commit each completed implementation stage with its Step 4 summary update before the next stage, unless an explicit no-commit request applies.
 
@@ -214,8 +223,9 @@ Step/phase-specific rules below govern staged cycles; one-shot lifecycle and com
 - Recommend Step 1 for complex features or whenever multiple solutions exist
 - Stay in the current step; do not draft/edit later deliverables without approval
 - After delivering each step, explicitly request “Approved Step N” and pause until the user responds with that exact phrase
-- Create separate files for each step only after receiving the relevant approval
-- ALWAYS establish a feature branch before Step 4 implementation; reuse only under [Follow-up Cycles Before Merge](#follow-up-cycles-before-merge) or the explicit same-cycle one-shot transition rule
+- Create each step's file only after the previous step's approval is recorded in its `Status:` line
+- A cycle is open until it has a Step 4 summary or one-shot record. A deliberately stopped cycle says `parked: <reason>` in its latest `Status:` line
+- ALWAYS establish a feature branch at Step 4 entry, before implementation; reuse only under [Follow-up Cycles Before Merge](#follow-up-cycles-before-merge) or the explicit same-cycle one-shot transition rule
 - Enforce Step 4 commit cadence: first verify approved planning commits under the approval commit gate; each completed stage has a stage-scoped commit that includes the Step 4 summary update
 - Report Step 4 checks as passed, failed, blocked, pending, or inapplicable; a focused pass is never an unqualified full-suite or user-outcome result
 - Treat documentation-only work as a Step 4 implementation only when its allowed documentation file scope was approved in Steps 2 and 3; use applicable verification and record non-applicable runtime checks in the summary
@@ -244,11 +254,11 @@ Give each follow-up its own descriptive feature prefix (for example, `search_fil
 
 For a one-shot follow-up, use fresh explicit bounded authorization and its own record/commit rules; branch eligibility and predecessor history requirements above still apply.
 
-For a staged follow-up, use fresh approvals for this cycle (Step 1 optional). At its first planning approval, create a new branch or confirm explicitly requested eligible reuse; organize this cycle's folder and follow the approval commit gate for each approved step. Prior cycle approvals and commits do not satisfy this cycle's gate. After Step 3 approval and commit verification, create the summary; each implementation stage retains its own commit and summary update unless explicitly waived. Branch reuse does not authorize merging, publishing or rewriting completed history.
+For a staged follow-up, use fresh approvals for this cycle (Step 1 optional). When writing its first artifact, confirm explicitly requested eligible reuse or plan on the default branch; follow commit on write and the approval commit gate for each step. Prior cycle approvals and commits do not satisfy this cycle's gate. After Step 3 approval and commit verification, create the summary; each implementation stage retains its own commit and summary update unless explicitly waived. Branch reuse does not authorize merging, publishing or rewriting completed history.
 
 ## Handoff prompts
 
-When the user asks for a handoff prompt, "a prompt block" or a prompt to continue in a new chat, commit the cycle's current plans and push its branch. Asking for the prompt authorizes that push. Then give one fenced code block of no more than eight lines, filled in from the pushed record:
+When the user asks for a handoff prompt, "a prompt block" or a prompt to continue in a new chat, confirm the cycle's plans are committed and pushed under [commit on write](#commit-on-write), and push its feature branch if one exists. Asking for the prompt authorizes that push. If the host lists open cycles (for example a command named in `AGENTS.md`), name the oldest few after the code block. Then give one fenced code block of no more than eight lines, filled in from the pushed record:
 
 ```text
 Continue <cycle or epic> in <owner/repo>.
@@ -283,5 +293,5 @@ On resumption, recover pending requests, their approval status, and the active c
 ## Workflows
 - **One-shot**: explicit bounded execution authorization → feature branch → write/commit plan → implement/verify → commit implementation and updated plan; see [one-shot instructions](docs/workflow/one_shot.md).
 - **Epic**: several cycles coordinated by an [epic checklist](docs/workflow/epic_checklist.md) that approves none of them.
-- **Simple**: Step 2 → approval/branch/folder/commit → Step 3 → approval/commit → Step 4 (verify plans → implement stages → test/commit → complete)
-- **Complex**: Step 1 → approval/branch/folder/commit → Step 2 → approval/commit → Step 3 → approval/commit → Step 4
+- **Simple**: Step 2 + commit → approval commit → Step 3 + commit → approval commit → Step 4 (verify plans → implement stages → test/commit → complete)
+- **Complex**: Step 1 + commit → approval commit → Step 2 + commit → approval commit → Step 3 + commit → approval commit → Step 4

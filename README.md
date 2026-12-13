@@ -140,9 +140,9 @@ Before starting the next stage, the agent records the results and any limitation
 
 ### How commits work
 
-Drafts stay uncommitted while you revise them. At the first planning approval, the agent creates the host feature branch (or confirms eligible reuse), groups plans in `docs/plans/{feature}/`, and repairs navigation and the plan index. It commits and verifies each approved Step 1, 2 or 3 before drafting the next deliverable. Only the approved step, necessary organization/link changes, its existing debug log and authorized checkpoint study records belong in that commit. Unapproved drafts and unrelated changes stay out.
+Every step is committed and pushed as soon as it is written, so closing a chat never loses a plan. Its `Status:` line says whether it is approved: `Step 1 written 2026-12-13; awaiting approval`, later `approved 2026-12-13 ("approved step 1")`. Drafts go to the default branch (or one standing `plans/drafts` branch where that is protected), in `docs/plans/{feature}/` with an entry in the plan index. Approval is a second small commit that records it in the `Status:` line; a committed draft never authorizes the next step. The feature branch is created at Step 4 entry.
 
-Step 4 verifies the existing approved planning history before creating its summary; it does not add a duplicate planning commit. Each implementation stage then gets a commit with its summary update. New cycles normally have three planning commits (two if Step 1 is skipped), plus stage commits. Explicit no-commit requests take precedence; older cycles disclose and repair missing history without inventing earlier commits. See the [approval commit gate](RAILSPIKE.md#approval-commit-gate).
+Step 4 verifies the existing approved planning history before creating its summary; it does not add a duplicate planning commit. Each implementation stage then gets a commit with its summary update. New cycles normally have six planning commits (a draft and an approval for each step; four if Step 1 is skipped), plus stage commits. Explicit no-commit requests take precedence; older cycles disclose and repair missing history without inventing earlier commits. See the [approval commit gate](RAILSPIKE.md#approval-commit-gate).
 
 ### When scope changes
 

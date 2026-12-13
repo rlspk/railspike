@@ -13,7 +13,7 @@ Inherit any recorded [extended-estimate mode](../effort-estimation.md#extended-e
 
 Display the enrolled cycle's estimate on a standalone bold `Cycle estimate: <value>` line below the state fields, following [estimate presentation](../effort-estimation.md#estimate-presentation). Sign beneath authored/revised contributions using [agent attribution](../../RAILSPIKE.md#agent-attribution), with model/settings only when verified. Attribution applies even without estimates.
 
-Before drafting on entry or resumption, verify the approved Step 1 commit under the [approval commit gate](../../RAILSPIKE.md#approval-commit-gate), unless Step 1 was skipped or an explicit no-commit override applies. Resolve missing history without fabricating earlier commits.
+Before drafting on entry or resumption, verify that Step 1's `Status:` line records the approval and its commit exists under the [approval commit gate](../../RAILSPIKE.md#approval-commit-gate), unless Step 1 was skipped or an explicit no-commit override applies. A committed but unapproved Step 1 is not approval. Resolve missing history without fabricating earlier commits.
 
 ## Objective
 Capture the problem framing, desired outcomes, and shared-component considerations before planning implementation work.
@@ -52,6 +52,6 @@ Apply [Enhancement Requests](../../RAILSPIKE.md#enhancement-requests) when revis
 ## Next
 Before the completed-step handoff, restore mode state and, if enabled, save the full diagnostic report under [Railspike Debug Mode](../../RAILSPIKE.md#railspike-debug-mode) and include only one short debug line linking to the saved log in the handoff, before approval.
 
-Deliver the document, request confirmation, and wait for "Approved Step 2." Once approved, follow the [approval commit gate](../../RAILSPIKE.md#approval-commit-gate). If Step 1 was skipped, establish the host branch/folder now. Commit and verify approved Step 2 (or record an explicit no-commit override) before opening `docs/workflow/step3_development_plan_before.md`.
+Commit and push Step 2 under [commit on write](../../RAILSPIKE.md#commit-on-write) (if Step 1 was skipped, create the folder and index entry now), deliver the document, request confirmation, and wait for "Approved Step 2." Once approved, follow the [approval commit gate](../../RAILSPIKE.md#approval-commit-gate): record, commit and verify the approval (or record an explicit no-commit override) before opening `docs/workflow/step3_development_plan_before.md`.
 
 To continue in a new chat, the user can ask for a [handoff prompt](../../RAILSPIKE.md#handoff-prompts).

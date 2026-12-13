@@ -14,9 +14,9 @@ Confirm the planning boundary and artifact setup before drafting Step 3.
 ## Before Checklist
 - On entry or resumption, restore state using [Railspike Debug Mode](../../RAILSPIKE.md#railspike-debug-mode) and carry it into the Step 3 artifact.
 - Confirm Step 2 is approved and no new scope was added after approval.
-- Verify the approved Step 2 commit and this cycle's earlier planning history under the [approval commit gate](../../RAILSPIKE.md#approval-commit-gate), or restore its explicit no-commit override. Resolve omissions before drafting.
+- Verify that Step 2's `Status:` line records the approval, and its commit and this cycle's earlier planning history exist, under the [approval commit gate](../../RAILSPIKE.md#approval-commit-gate), or restore its explicit no-commit override. A committed but unapproved Step 2 is not approval. Resolve omissions before drafting.
 - Prepare the Step 3 artifact in the existing `docs/plans/{feature_name}/` folder.
-- Keep the Step 3 draft and other unapproved revisions uncommitted; retain earlier approved commits.
+- Commit and push the Step 3 draft and each revision under [commit on write](../../RAILSPIKE.md#commit-on-write); retain earlier commits.
 - Apply the [instruction summary contract](../../RAILSPIKE.md#instruction-summaries) before starting Step 3 drafting.
 
 Before drafting, reconcile recorded requests against approved Step 2 under [Enhancement Requests](../../RAILSPIKE.md#enhancement-requests); changed requirements need renewed approval.
