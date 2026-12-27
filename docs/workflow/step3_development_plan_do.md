@@ -29,6 +29,8 @@ Then add `## Completion Contract`: normal entry, end-to-end outcome, required re
 
 Then add `## Key Risks`: impact, early validation, mitigation. Prefix usability, data, or rollback risks `**High risk:**`.
 
+Put a `Storage changes:` line beside the plan's `Status:` line, following [Storage changes](../../RAILSPIKE.md#storage-changes): `none`, or a `⚠ Storage change` callout naming every table, column, index or stored format the stages add, change or remove, with the existing fields checked. Each stage's Expected changes names its own part of it; no stage may add storage the line omits.
+
 Render the plan using this preferred format for every stage:
 
 ```md

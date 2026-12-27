@@ -22,6 +22,7 @@ Execute the plan in atomic stages on a dedicated feature branch, documenting pro
 - Apply the [shared implementation standards](implementation_standards.md) before dependent work and on resumption, using the Step 2 inventory and approved Step 3 Completion Contract; record evidence in this stage’s summary.
 - Require one stage-scoped commit per completed stage; do not batch stages. Honor explicit no-commit overrides and record them in the summary
 - Commit the stage artifact plus the Step 4 summary update for that stage in the same commit before beginning the next stage
+- Storage the approved Step 3 did not name, including one extra column or index, is changed scope under [Storage changes](../../RAILSPIKE.md#storage-changes): stop dependent work and get renewed approval before building it. Each stage summary lists the storage it changed, or `none`.
 
 Apply [Enhancement Requests](../../RAILSPIKE.md#enhancement-requests) before incorporating new requests. Keep dispositions and pending outcomes in the summary, restore them on resumption, and record implemented refinements with verification and stage-commit references.
 

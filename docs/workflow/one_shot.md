@@ -32,7 +32,7 @@ Maintain and verify touched inventory entries with the authorized work using [co
 
 Work within the recorded authority. Preserve the original request/scope and append dated decisions, discoveries, scope changes, and authorization evidence. Record every enhancement request with disposition, reason, approval status, and outcome or follow-up link, using the shared enhancement classification. Distinguish corrections from additions. An agent-written record is evidence of a claim, not independent proof of user approval.
 
-Answering a question does not increase authority or automatically revoke permission already granted. If work exceeds the boundary, stop dependent implementation and seek renewed bounded authorization or transition to staged planning. Do not perform the expansion while asking for approval. Retain still-valid work and unrelated local changes.
+Answering a question does not increase authority or automatically revoke permission already granted. Storage the record does not name under [Storage changes](../../RAILSPIKE.md#storage-changes) exceeds the boundary. If work exceeds the boundary, stop dependent implementation and seek renewed bounded authorization or transition to staged planning. Do not perform the expansion while asking for approval. Retain still-valid work and unrelated local changes.
 
 Run and record the shared standards’ [verification and final review](implementation_standards.md#verification-and-final-review) in this record, including environment/recovery evidence, omissions and next actions. Keep technical status separate from commit, merge and publication status, and retain incomplete outcomes.
 
@@ -73,6 +73,7 @@ Effort study: <selected study/cycle and host ledger link, if applicable>
 Extended estimates: enabled | disabled <if enrolled>
 **Cycle estimate: <whole-cycle value or unavailable reason, if enrolled>**
 Status: <current lifecycle status>; next permitted action: <action>
+Storage changes: <none, or ⚠ callout naming each change and the existing fields checked; see RAILSPIKE.md#storage-changes>
 
 Original request: <preserved request>
 Authorization: <user instruction/evidence, date, scope and exclusions>
